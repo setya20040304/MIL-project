@@ -61,7 +61,7 @@ def main():
         y_train, y_test = labels_np[train_idx], labels_np[test_idx]
         
         # -------------------------------------------------------------
-        # FITUR BARU: AUTO-WEIGHTING (Ngitung Proporsi Data Otomatis)
+        # AUTO-WEIGHTING (Ngitung Proporsi Data Otomatis)
         num_class_0 = np.sum(y_train == 0)
         num_class_1 = np.sum(y_train == 1)
         
@@ -106,7 +106,7 @@ def main():
         fold_rec.append(rec)
         fold_f1.append(f1)
         
-    print("\n=== HASIL AKHIR RATA-RATA (5-FOLD CV) ===")
+    print("\nHASIL AKHIR RATA-RATA (5-FOLD CV)")
     print(f"Rata-rata Akurasi  : {np.mean(fold_acc) * 100:.2f}%")
     print(f"Rata-rata Presisi  : {np.mean(fold_prec) * 100:.2f}%")
     print(f"Rata-rata Recall   : {np.mean(fold_rec) * 100:.2f}%")

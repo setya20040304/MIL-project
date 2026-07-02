@@ -4,15 +4,15 @@ import pandas as pd
 from huggingface_hub import snapshot_download
 
 def main():
-    print("=== SCRIPT DOWNLOAD RAW HUGGING FACE (JALUR BYPASS WINDOWS) ===")
-    print("[1] Mengunduh raw dataset... (Tunggu sebentar ya)")
+    print("SCRIPT DOWNLOAD RAW HUGGING FACE (JALUR BYPASS WINDOWS)")
+    print("[1] Mengunduh raw dataset... (sek enteni yoo)")
 
     repo_path = snapshot_download(
         repo_id="MuazAhmad7/Surah_Ikhlas-Labeled_Dataset",
         repo_type="dataset"
     )
 
-    print(f"\n[2] Dataset berhasil disedot ke cache lokal!")
+    print(f"\n[2] Dataset done to cache lokal!")
     print("[3] Membaca metadata dan memilah file ke folder lu...")
 
     base_dir = "../dataset"
@@ -25,7 +25,7 @@ def main():
     # Cari file metadata.csv bawaan Hugging Face
     metadata_path = os.path.join(repo_path, "metadata.csv")
     if not os.path.exists(metadata_path):
-        print("❌ Waduh, Metadata.csv tidak ditemukan di repositori!")
+        print(" Wadooh, Metadata.csv gk onk di repositori!")
         return
 
     # Baca label mana yang Fashih (1) dan Lahn (0)
@@ -55,9 +55,9 @@ def main():
         # Copy filenya!
         shutil.copy2(source_audio, dest_audio)
 
-    print("\n✅ EKSTRAKSI SELESAI, DJIE!")
-    print(f"📊 Total Data Benar : {count_benar} file")
-    print(f"📊 Total Data Salah : {count_salah} file")
+    print("\n EKSTRAKSI SELESAI, leee!")
+    print(f" Total Data Benar : {count_benar} file")
+    print(f" Total Data Salah : {count_salah} file")
     print("Folder dataset lu udah terisi penuh tanpa error FFmpeg!")
 
 if __name__ == "__main__":
