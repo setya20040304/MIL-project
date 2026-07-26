@@ -1,3 +1,4 @@
+import os
 import torch
 import numpy as np
 import matplotlib.pyplot as plt
@@ -69,7 +70,9 @@ def main():
     plt.tight_layout()
     
     # Simpan hasil gambar
-    plt.savefig("attention_map_sample.png", dpi=300)
+    output_dir = "plots"
+    os.makedirs(output_dir, exist_ok=True)
+    plt.savefig(os.path.join(output_dir, "attention_map_sample.png"), dpi=300)
     print("\nSELESAI! Gambar 'attention_map_sample.png' berhasil diamankan di folder src.")
     print("Grafik yang menjulang tinggi menunjukkan di segmen mana model menemukan kesalahan tajwid.")
 

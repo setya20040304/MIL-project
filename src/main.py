@@ -1,3 +1,4 @@
+import os
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -142,7 +143,10 @@ def main():
     plt.ylabel('Skor (0.0 - 1.0)', fontsize=12)
     plt.grid(axis='y', linestyle='--', alpha=0.7)
     plt.tight_layout()
-    plt.savefig('robustness_boxplot.png', dpi=300)
+    # Contoh untuk ROC Curve
+    output_dir = "plots"
+    os.makedirs(output_dir, exist_ok=True)
+    plt.savefig(os.path.join(output_dir, "roc_curve.png"), dpi=300)
     plt.close()
     
     print("SELESAI! Gambar 'robustness_boxplot.png' berhasil disave.")
