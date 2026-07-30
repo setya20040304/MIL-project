@@ -95,7 +95,7 @@ def main():
     attention_weights = attention_weights.cpu().numpy().flatten()
     num_instances = len(attention_weights)
     
-    status_prediksi = "Ada Kesalahan (Lahn)" if prob_value >= 0.75 else "Fashih"
+    status_prediksi = "Ada Kesalahan (Lahn)" if prob_value >= 0.50 else "Fashih"
     
     print("\n" + "="*40)
     print(f" HASIL KLASIFIKASI TAHSIN")
@@ -107,7 +107,7 @@ def main():
     print("[*] Membuat visualisasi Attention Map...")
     plt.figure(figsize=(12, 6))
     time_steps = np.arange(num_instances) * 0.5 
-    sns.barplot(x=np.round(time_steps, 1), y=attention_weights, color="#2E7D32" if prob_value < 0.75 else "#D32F2F", alpha=0.8)
+    sns.barplot(x=np.round(time_steps, 1), y=attention_weights, color="#2E7D32" if prob_value < 0.50 else "#D32F2F", alpha=0.8)
     plt.plot(range(num_instances), attention_weights, color="#1565C0", marker='o', linewidth=2.5, markersize=8)
     
     plt.title(f"Analisis Suara Baru\nHasil: {status_prediksi} (Prob: {prob_value*100:.1f}%)", fontsize=16, fontweight="bold")
